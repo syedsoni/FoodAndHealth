@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Nutrition Coach</title>
+  <meta name="description" content="Your personal AI-powered nutrition dashboard to help you build healthier eating habits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 14 6c-2 2-3 4-3 6"/><path d="M2 12c0-5.5 4.5-10 10-10 0 0 1 2 1 5a9 9 0 0 1-9 9h-2Z"/></svg>
+          <h1>NutriAI</h1>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-target="section-overview">
+          <span class="icon">📊</span> Overview
+        </button>
+        <button class="nav-btn" data-target="section-analyzer">
+          <span class="icon">🤖</span> AI Meal Analyzer
+        </button>
+        <button class="nav-btn" data-target="section-recipes">
+          <span class="icon">🥗</span> Recipes & Ideas
+        </button>
+        <button class="nav-btn" data-target="section-progress">
+          <span class="icon">🏆</span> Progress & Goals
+        </button>
+        <button class="nav-btn" data-target="section-settings">
+          <span class="icon">⚙️</span> Profile Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">S</div>
+          <div class="user-info">
+            <span class="name">Soni Syed</span>
+            <span class="plan">Pro Member</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Overview Section -->
+      <section id="section-overview" class="dashboard-section active">
+        <header class="section-header">
+          <h2>Welcome back, Soni! 👋</h2>
+          <p class="subtitle">Here's a quick look at your daily health metrics.</p>
+        </header>
+
+        <div class="overview-grid">
+          <div class="stat-card glass-panel">
+            <h3>Weekly Health Score</h3>
+            <div class="stat-value text-green">8.5<span class="stat-suffix">/10</span></div>
+            <p class="stat-desc">↑ 12% improvement from last week</p>
+          </div>
+          
+          <div class="stat-card glass-panel">
+            <h3>Current Streak</h3>
+            <div class="stat-value text-orange">12<span class="stat-suffix"> Days</span></div>
+            <p class="stat-desc">You're on fire! Keep logging meals.</p>
+          </div>
+          
+          <div class="stat-card glass-panel">
+            <h3>Hydration</h3>
+            <div class="stat-value text-blue">1.5<span class="stat-suffix"> / 2.5L</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 60%; background: #3b82f6;"></div></div>
+          </div>
+        </div>
+
+        <div class="quick-actions glass-panel">
+          <h3>Ready for your next meal?</h3>
+          <p>Log your food intake to get real-time AI feedback on your nutritional choices.</p>
+          <button id="jump-to-analyzer" class="primary-btn mt-4">Analyze a Meal Now</button>
+        </div>
+      </section>
+
+      <!-- Profile Settings Section -->
+      <section id="section-settings" class="dashboard-section">
+        <header class="section-header">
+          <h2>Profile & Settings</h2>
+          <p class="subtitle">Update your health profile. The AI uses this data to personalize your meal analysis.</p>
+        </header>
+
+        <div class="glass-panel" style="max-width: 800px;">
+          <form id="profile-form">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Basic Information</h3>
+            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div class="form-group">
+                <label for="prof-age">Age</label>
+                <input type="number" id="prof-age" placeholder="e.g. 25" min="10" max="100" required>
+              </div>
+              <div class="form-group">
+                <label for="prof-weight">Weight (kg)</label>
+                <input type="number" id="prof-weight" placeholder="e.g. 70" min="30" max="300" required>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; margin-top: 2rem; color: var(--primary-color);">Health & Goals</h3>
+            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div class="form-group">
+                <label for="prof-goal">Primary Goal</label>
+                <div class="custom-select-wrapper">
+                  <select id="prof-goal" required>
+                    <option value="healthy lifestyle">Maintain a Healthy Lifestyle</option>
+                    <option value="weight loss">Weight Loss / Fat Loss</option>
+                    <option value="muscle gain">Muscle Gain / Hypertrophy</option>
+                    <option value="more energy">Boost Energy Levels</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-diet">Dietary Restrictions</label>
+                <div class="custom-select-wrapper">
+                  <select id="prof-diet" required>
+                    <option value="none">None</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="keto">Keto</option>
+                    <option value="gluten-free">Gluten-Free</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div class="form-group">
+                <label for="prof-activity">Activity Level</label>
+                <div class="custom-select-wrapper">
+                  <select id="prof-activity" required>
+                    <option value="sedentary">Sedentary (Little to no exercise)</option>
+                    <option value="lightly active">Lightly Active (1-3 days/week)</option>
+                    <option value="moderately active">Moderately Active (3-5 days/week)</option>
+                    <option value="very active">Very Active (6-7 days/week)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-allergies">Allergies (if any)</label>
+                <input type="text" id="prof-allergies" placeholder="e.g. Peanuts, Shellfish">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label for="prof-medications">Current Medications or Conditions</label>
+              <textarea id="prof-medications" rows="2" placeholder="e.g. Taking Metformin, have hypertension..."></textarea>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">The AI will check for dangerous food-medication interactions.</p>
+            </div>
+
+            <button type="submit" class="primary-btn" style="width: 100%;">
+              Save Profile Settings
+            </button>
+            <div id="save-success-msg" style="display: none; color: #10b981; margin-top: 1rem; text-align: center; font-weight: 600;">Profile saved successfully!</div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Meal Analyzer Section -->
+      <section id="section-analyzer" class="dashboard-section">
+        <header class="section-header">
+          <h2>AI Meal Analyzer</h2>
+          <p class="subtitle">Get instant, personalized feedback from your AI nutrition coach.</p>
+        </header>
+
+        <div class="analyzer-container">
+          <!-- Notice if profile is empty -->
+          <div id="profile-warning" class="glass-panel" style="margin-bottom: 1.5rem; border-color: #f59e0b; background: rgba(254, 243, 199, 0.7); display: none;">
+            <p style="color: #b45309; font-weight: 600;">⚠️ Please fill out your Profile Settings first for accurate AI analysis.</p>
+            <button id="jump-to-settings" class="secondary-btn" style="margin-top: 0.5rem; font-size: 0.9rem;">Go to Settings</button>
+          </div>
+
+          <section class="input-section glass-panel">
+            <form id="nutrition-form">
+              <div class="form-group">
+                <label for="food-input">What did you eat today, or what do you need help with?</label>
+                <textarea 
+                  id="food-input" 
+                  placeholder="e.g. I had two slices of pizza and a soda for lunch..." 
+                  required
+                  rows="4"
+                ></textarea>
+              </div>
+              
+              <button type="submit" id="submit-btn" class="primary-btn">
+                <span>Analyze My Diet</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </section>
+
+          <section id="loading-section" class="hidden glass-panel text-center p-8">
+            <div class="loader mx-auto mb-4"></div>
+            <p class="text-lg font-medium">Analyzing your nutritional profile...</p>
+          </section>
+
+          <section id="results-section" class="hidden">
+            <div class="score-container glass-panel">
+              <h2 class="score-title">Your Meal's Health Score</h2>
+              <div id="health-score-circle" class="score-circle">
+                <span id="health-score-value">0</span><span class="score-max">/10</span>
+              </div>
+            </div>
+            
+            <div class="result-cards">
+              <div class="card glass-panel" id="card-analysis">
+                <div class="card-header">
+                  <span class="icon">🔍</span>
+                  <h3>Coach's Analysis</h3>
+                </div>
+                <div class="card-content" id="res-analysis"></div>
+              </div>
+
+              <div class="card glass-panel" id="card-unhealthy">
+                <div class="card-header">
+                  <span class="icon">⚠️</span>
+                  <h3>Areas for Improvement / Interactions</h3>
+                </div>
+                <div class="card-content" id="res-unhealthy"></div>
+              </div>
+
+              <div class="card glass-panel" id="card-alternatives">
+                <div class="card-header">
+                  <span class="icon">🌱</span>
+                  <h3>Better Alternatives</h3>
+                </div>
+                <div class="card-content" id="res-alternatives"></div>
+              </div>
+
+              <div class="card glass-panel" id="card-next-meal">
+                <div class="card-header">
+                  <span class="icon">🍽️</span>
+                  <h3>Next Meal Suggestion</h3>
+                </div>
+                <div class="card-content" id="res-next-meal"></div>
+              </div>
+
+              <div class="card glass-panel card-highlight" id="card-habit">
+                <div class="card-header">
+                  <span class="icon">⭐</span>
+                  <h3>Daily Habit Tip</h3>
+                </div>
+                <div class="card-content" id="res-habit"></div>
+              </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+              <button id="reset-btn" class="secondary-btn">Log Another Meal</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Recipes Section -->
+      <section id="section-recipes" class="dashboard-section">
+        <header class="section-header">
+          <h2>Recipes & Ideas</h2>
+          <p class="subtitle">Hand-picked healthy meals based on your profile.</p>
+        </header>
+
+        <div class="overview-grid">
+          <div class="stat-card glass-panel" style="padding: 0; overflow: hidden;">
+            <div style="height: 150px; background: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80') center/cover;"></div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: var(--primary-color); font-weight: 700;">Quinoa Power Bowl</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">High protein, vegan friendly, packed with greens.</p>
+              <button class="secondary-btn" style="width: 100%; padding: 0.5rem;">View Recipe</button>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel" style="padding: 0; overflow: hidden;">
+            <div style="height: 150px; background: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80') center/cover;"></div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: var(--primary-color); font-weight: 700;">Grilled Salmon Avocado</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">Rich in Omega-3s, keto friendly, low carb.</p>
+              <button class="secondary-btn" style="width: 100%; padding: 0.5rem;">View Recipe</button>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel" style="padding: 0; overflow: hidden;">
+            <div style="height: 150px; background: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80') center/cover;"></div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: var(--primary-color); font-weight: 700;">Berry Protein Smoothie</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 1rem;">Perfect post-workout, high antioxidants.</p>
+              <button class="secondary-btn" style="width: 100%; padding: 0.5rem;">View Recipe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section id="section-progress" class="dashboard-section">
+        <header class="section-header">
+          <h2>Your Progress Journey</h2>
+          <p class="subtitle">Track your long-term success and achievements.</p>
+        </header>
+
+        <div class="achievements-grid">
+          <div class="achievement-card glass-panel locked">
+            <div class="achievement-icon">🥗</div>
+            <h3>Salad Master</h3>
+            <p>Eat 5 salads in a week</p>
+            <div class="progress-bar-bg mt-2"><div class="progress-bar-fill" style="width: 40%; background: var(--primary-color);"></div></div>
+            <span class="text-xs text-muted">2/5 Completed</span>
+          </div>
+
+          <div class="achievement-card glass-panel unlocked">
+            <div class="achievement-icon">💧</div>
+            <h3>Hydration Hero</h3>
+            <p>Hit water goal for 3 days</p>
+            <div class="badge">Unlocked</div>
+          </div>
+
+          <div class="achievement-card glass-panel unlocked">
+            <div class="achievement-icon">🔥</div>
+            <h3>10 Day Streak</h3>
+            <p>Log meals 10 days in a row</p>
+            <div class="badge">Unlocked</div>
+          </div>
+        </div>
+
+        <div class="glass-panel mt-6">
+          <h3>Nutritional Trends (Mock Data)</h3>
+          <div class="mock-chart-container">
+            <div class="chart-bar" style="height: 60%;"><span class="day">Mon</span></div>
+            <div class="chart-bar" style="height: 75%;"><span class="day">Tue</span></div>
+            <div class="chart-bar" style="height: 40%;"><span class="day">Wed</span></div>
+            <div class="chart-bar" style="height: 80%;"><span class="day">Thu</span></div>
+            <div class="chart-bar" style="height: 90%;"><span class="day">Fri</span></div>
+            <div class="chart-bar" style="height: 65%;"><span class="day">Sat</span></div>
+            <div class="chart-bar" style="height: 85%;"><span class="day">Sun</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
