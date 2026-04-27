@@ -1,32 +1,16 @@
 import express from "express";
 
 const app = express();
-app.use(express.json());
-app.use(express.static("."));
 
-app.post("/api", (req, res) => {
-  const input = req.body.input;
-
-  res.send(`
-Health Analysis:
-- Your meal needs balance
-
-Issues:
-- Too much processed food
-
-Better Alternatives:
-- Add fruits and vegetables
-
-Next Meal:
-- Light meal with protein
-
-Tip:
-- Drink more water
-`);
+// basic route (required)
+app.get("/", (req, res) => {
+  res.send("AI Nutrition Coach Running ✅");
 });
 
+// IMPORTANT: correct port setup
 const PORT = process.env.PORT || 3000;
 
+// IMPORTANT: listen on 0.0.0.0
 app.listen(PORT, "0.0.0.0", () => {
-  console.log("Server running on", PORT);
+  console.log(`Server running on port ${PORT}`);
 });
